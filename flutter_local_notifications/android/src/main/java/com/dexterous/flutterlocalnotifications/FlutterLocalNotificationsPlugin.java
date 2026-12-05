@@ -442,7 +442,9 @@ public class FlutterLocalNotificationsPlugin
     }
 
     if (BooleanUtils.getValue(notificationDetails.fullScreenIntent)) {
-      builder.setFullScreenIntent(pendingIntent, true);
+      // todoit fork: the full-screen intent can open a dedicated activity
+      builder.setFullScreenIntent(
+          getFullScreenPendingIntent(context, notificationDetails, pendingIntent, flags), true);
     }
 
     if (!StringUtils.isNullOrEmpty(notificationDetails.shortcutId)) {
@@ -1025,6 +1027,32 @@ public class FlutterLocalNotificationsPlugin
       return;
     }
     builder.setTimeoutAfter(notificationDetails.timeoutAfter);
+  }
+
+  // todoit fork: starting another activity from the launch activity is a background activity
+  // launch, which the system may block while the device is locked. Pointing the full-screen
+  // intent at the activity itself keeps it a system-sent PendingIntent
+  static PendingIntent getFullScreenPendingIntent(
+      Context context,
+      NotificationDetails notificationDetails,
+      PendingIntent launchPendingIntent,
+      int flags) {
+    if (StringUtils.isNullOrEmpty(notificationDetails.fullScreenIntentClass)) {
+      return launchPendingIntent;
+    }
+    Intent intent = new Intent();
+    intent.setClassName(context, notificationDetails.fullScreenIntentClass);
+    if (intent.resolveActivityInfo(context.getPackageManager(), 0) == null) {
+      Log.w(
+          TAG,
+          "Full-screen intent activity "
+              + notificationDetails.fullScreenIntentClass
+              + " not found, using the launch activity");
+      return launchPendingIntent;
+    }
+    intent.putExtra(NOTIFICATION_ID, notificationDetails.id);
+    intent.putExtra(PAYLOAD, notificationDetails.payload);
+    return PendingIntent.getActivity(context, notificationDetails.id, intent, flags);
   }
 
   private static Intent getLaunchIntent(Context context) {

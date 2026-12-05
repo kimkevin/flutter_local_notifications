@@ -227,6 +227,9 @@ extension AndroidNotificationDetailsMapper on AndroidNotificationDetails {
           'timeoutAfter': timeoutAfter,
           'category': category?.name,
           'fullScreenIntent': fullScreenIntent,
+          // todoit fork: left out when unset so the message is the same as upstream
+          if (fullScreenIntentClass != null)
+            'fullScreenIntentClass': fullScreenIntentClass,
           'shortcutId': shortcutId,
           'additionalFlags': additionalFlags,
           'subText': subText,

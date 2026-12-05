@@ -123,6 +123,8 @@ public class NotificationDetails implements Serializable {
   private static final String MATCH_DATE_TIME_COMPONENTS = "matchDateTimeComponents";
 
   private static final String FULL_SCREEN_INTENT = "fullScreenIntent";
+  // todoit fork
+  private static final String FULL_SCREEN_INTENT_CLASS = "fullScreenIntentClass";
   private static final String DISMISS_ISOLATE = "dismissIsolate";
   private static final String SHORTCUT_ID = "shortcutId";
   private static final String SUB_TEXT = "subText";
@@ -193,6 +195,8 @@ public class NotificationDetails implements Serializable {
   public DateTimeComponents matchDateTimeComponents;
   public Long when;
   public Boolean fullScreenIntent;
+  // todoit fork
+  public String fullScreenIntentClass;
   public Integer dismissIsolate;
   public String shortcutId;
   public String subText;
@@ -293,6 +297,8 @@ public class NotificationDetails implements Serializable {
       notificationDetails.category = (String) platformChannelSpecifics.get(CATEGORY);
       notificationDetails.fullScreenIntent =
           (Boolean) platformChannelSpecifics.get((FULL_SCREEN_INTENT));
+      notificationDetails.fullScreenIntentClass =
+          (String) platformChannelSpecifics.get(FULL_SCREEN_INTENT_CLASS);
       notificationDetails.dismissIsolate = (Integer) platformChannelSpecifics.get(DISMISS_ISOLATE);
       notificationDetails.shortcutId = (String) platformChannelSpecifics.get(SHORTCUT_ID);
       notificationDetails.additionalFlags = (int[]) platformChannelSpecifics.get(ADDITIONAL_FLAGS);

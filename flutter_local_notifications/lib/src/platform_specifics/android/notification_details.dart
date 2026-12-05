@@ -149,6 +149,7 @@ class AndroidNotificationDetails {
     this.timeoutAfter,
     this.category,
     this.fullScreenIntent = false,
+    this.fullScreenIntentClass,
     this.shortcutId,
     this.additionalFlags,
     this.subText,
@@ -361,6 +362,17 @@ class AndroidNotificationDetails {
   /// (e.g. via `onSelectNotification` callback) to display the appropriate
   /// page for your application.
   final bool fullScreenIntent;
+
+  /// todoit fork: the fully qualified class name of the activity that the
+  /// full-screen intent opens, e.g. `com.example.app.AlarmActivity`.
+  ///
+  /// The activity must be declared in the app's `AndroidManifest.xml`. It
+  /// receives the notification id and payload as the `notificationId` and
+  /// `payload` intent extras, and the plugin does not report it as a tap.
+  ///
+  /// When null, or when the activity cannot be found, the full-screen intent
+  /// opens the app's launch activity as described in [fullScreenIntent].
+  final String? fullScreenIntentClass;
 
   /// Specifies the id of a published, long-lived sharing that the notification
   /// will be linked to.
