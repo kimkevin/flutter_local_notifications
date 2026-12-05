@@ -149,6 +149,7 @@ class AndroidNotificationDetails {
     this.timeoutAfter,
     this.category,
     this.fullScreenIntent = false,
+    // todoit fork
     this.fullScreenIntentClass,
     this.shortcutId,
     this.additionalFlags,

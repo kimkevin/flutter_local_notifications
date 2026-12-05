@@ -297,6 +297,7 @@ public class NotificationDetails implements Serializable {
       notificationDetails.category = (String) platformChannelSpecifics.get(CATEGORY);
       notificationDetails.fullScreenIntent =
           (Boolean) platformChannelSpecifics.get((FULL_SCREEN_INTENT));
+      // todoit fork
       notificationDetails.fullScreenIntentClass =
           (String) platformChannelSpecifics.get(FULL_SCREEN_INTENT_CLASS);
       notificationDetails.dismissIsolate = (Integer) platformChannelSpecifics.get(DISMISS_ISOLATE);

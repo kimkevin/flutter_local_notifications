@@ -18,7 +18,7 @@ One branch per upstream release, cut from the upstream tag: `todoit-<version>` (
 
 1. `git fetch upstream --tags`
 2. `git checkout -b todoit-<new> flutter_local_notifications-v<new>`
-3. `git cherry-pick <the fork commit of the previous branch>`
+3. `git cherry-pick flutter_local_notifications-v<old>..todoit-<old>` (every fork commit of the previous branch)
 4. Run the tests below, push the branch, and pin its commit in the app.
 
 Drop the fork when upstream can choose the full-screen intent activity (see upstream PRs #1942 and #2674).
